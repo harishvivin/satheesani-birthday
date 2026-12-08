@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff7e6" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Happy Birthday Satheesaniiiii!</title>
+  <meta name="description" content="A nostalgic childhood scrapbook celebrating Satheesani's birthday." />
+
+  <!-- Playful & Handwritten Nostalgic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Playful Scrapbook Header -->
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="#top" class="brand" aria-label="Back to top">
+        <span class="brand-monogram" id="brandMonogram">S</span>
+        <span class="brand-edition" id="brandEdition">DEC 22 · SCRAPBOOK</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#prologue">Memory Note</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#gallery">Photos</a>
+        <a href="#letter">Card</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="btn-ghost" id="celebrateBtn" type="button" title="Pop confetti">
+          <span class="sparkle" aria-hidden="true">🎉</span>
+          <span>Party!</span>
+        </button>
+        <button
+          class="btn-icon"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle day or night mode"
+          title="Switch theme"
+        >
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-label" id="themeLabel">Night</span>
+        </button>
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#prologue">Memory Note</a>
+      <a href="#timeline">Photo Timeline</a>
+      <a href="#gallery">All Photos</a>
+      <a href="#letter">Birthday Card</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Childhood Scrapbook Cover -->
+    <section class="hero section" aria-labelledby="heroHeadline">
+      <div class="container">
+        <div class="hero-meta-bar">
+          <span class="sticker-tag sticker-blue" id="heroEyebrow">FOR MY BROTHER</span>
+          <span class="sticker-tag sticker-coral" id="heroDate">DEC 22, 2026</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker" id="heroMilestone">Our Old Photos &amp; Good Times ★</p>
+            <h1 class="hero-title" id="heroHeadline">
+              Happy Birthday Satheesaniiiii
+            </h1>
+            <p class="hero-subtitle" id="heroSubtitle"></p>
+
+            <div class="hero-cta-row">
+              <a href="#timeline" class="btn-crayon">See the Photo Timeline ↓</a>
+            </div>
+          </div>
+
+          <figure class="hero-figure polaroid polaroid-hero">
+            <span class="washi-tape washi-coral" aria-hidden="true"></span>
+            <div class="frame frame-tall" id="heroImageFrame">
+              <img id="heroImg" src="" alt="" />
+            </div>
+            <figcaption class="polaroid-caption">
+              <span id="heroCaption"></span>
+              <span class="polaroid-date" id="heroYear"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ruled Notebook Prologue -->
+    <section class="prologue section" id="prologue">
+      <div class="container container-narrow reveal">
+        <div class="notebook-page">
+          <p class="section-eyebrow" id="prologueLabel">OLD NOTEBOOK</p>
+          <blockquote class="prologue-quote" id="prologueQuote"></blockquote>
+          <p class="prologue-note" id="prologueNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory Timeline -->
+    <section class="timeline-section section" id="timeline">
+      <div class="container">
+        <header class="section-header reveal">
+          <div>
+            <p class="section-eyebrow" id="timelineLabel">FLASHBACKS</p>
+            <h2 class="section-title" id="timelineTitle">Through the Years</h2>
+          </div>
+          <p class="section-subtitle" id="timelineSubtitle"></p>
+        </header>
+
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+    </section>
+
+    <!-- Polaroid Wall / Photo Gallery -->
+    <section class="gallery-section section" id="gallery">
+      <div class="container">
+        <header class="section-header gallery-header reveal">
+          <div>
+            <p class="section-eyebrow" id="galleryLabel">PHOTO ALBUM</p>
+            <h2 class="section-title" id="galleryTitle">All Frames (2014 – 2026)</h2>
+            <p class="section-subtitle" id="gallerySubtitle"></p>
+          </div>
+          <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Filter photos by year"></div>
+        </header>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Folded Birthday Card & Notebook Letter -->
+    <section class="letter-section section" id="letter">
+      <div class="container container-narrow">
+        <header class="section-header section-header-centered reveal">
+          <p class="section-eyebrow" id="letterLabel">SURPRISE NOTE</p>
+          <h2 class="section-title" id="letterTitle">A Birthday Card for You</h2>
+          <p class="section-subtitle" id="letterSubtitle"></p>
+        </header>
+
+        <div class="card-stage reveal" id="cardStage">
+          <!-- Closed Childhood Card -->
+          <div class="birthday-card-cover" id="cardCover">
+            <span class="washi-tape washi-yellow" aria-hidden="true"></span>
+            <div class="card-cover-border">
+              <p class="card-cover-eyebrow" id="cardFrontEyebrow"></p>
+              <h3 class="card-cover-title" id="cardFrontTitle"></h3>
+              <p class="card-cover-subtitle" id="cardFrontSubtitle"></p>
+
+              <button class="wax-seal-btn" id="openCardBtn" type="button" aria-label="Tap sticker to open birthday card">
+                <span class="wax-seal" aria-hidden="true">
+                  <span id="sealInitial">★</span>
+                </span>
+                <span class="wax-seal-text">Tap Sticker to Open!</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Opened Lined Notebook Letter -->
+          <article class="birthday-letter-sheet" id="letterSheet" hidden>
+            <div class="letter-top-bar">
+              <span class="sticker-tag sticker-mint" id="letterDateTag"></span>
+              <button class="btn-link btn-small" id="closeCardBtn" type="button">
+                Close Card ↑
+              </button>
+            </div>
+
+            <div class="letter-body">
+              <p class="letter-salutation" id="letterSalutation"></p>
+              <div class="letter-paragraphs" id="letterParagraphs"></div>
+              <div class="letter-signoff">
+                <p class="letter-closing" id="letterClosing"></p>
+                <p class="letter-signature" id="letterSignature"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Nostalgic Footer -->
+  <footer class="colophon">
+    <div class="container colophon-inner">
+      <div class="colophon-left">
+        <span class="brand-monogram small" id="footerMonogram">S</span>
+        <p id="footerText">Made with childhood memories.</p>
+      </div>
+      <div class="colophon-right">
+        <a href="#top" class="btn-link">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Swipeable Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lightboxCounter">01 / 29</span>
+        <button class="btn-icon lightbox-close" id="lightboxClose" type="button" aria-label="Close viewer">
+          ✕
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Previous photo">
+          ←
+        </button>
+        <figure class="lightbox-figure" id="lightboxFigure">
+          <img id="lightboxImg" src="" alt="" />
+          <figcaption class="lightbox-caption">
+            <span id="lightboxCaptionText"></span>
+            <span class="caption-year" id="lightboxYear"></span>
+          </figcaption>
+        </figure>
+        <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Next photo">
+          →
+        </button>
+      </div>
+      <div class="lightbox-mobile-controls">
+        <button class="lightbox-mobile-btn" id="lightboxMobilePrev" type="button">← Prev</button>
+        <span class="lightbox-swipe-hint">Swipe photo</span>
+        <button class="lightbox-mobile-btn" id="lightboxMobileNext" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
